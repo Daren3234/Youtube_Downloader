@@ -1,0 +1,50 @@
+YouTube Downloader - Windows x64
+================================
+
+功能
+----
+1. 粘贴 YouTube 视频网址。
+2. 选择 MP4（最高 1080p）或 MP3（192 kbps）。
+3. 下载文件默认保存至当前 Windows 用户的 Downloads（下载）文件夹。
+4. MP4 会选择不超过 1080p 的最高可用画质；原视频低于 1080p 时不会进行虚假升频。
+5. 自动显示下载进度，并可打开下载文件夹。
+
+一键生成 EXE（只需在 Windows 上操作一次）
+----------------------------------------
+1. 将整个 build kit 压缩包解压到一个普通文件夹。不要直接在压缩包内运行。
+2. 确认电脑已安装 Python，并且 CMD 中可以运行 python --version。
+3. 双击「一键生成EXE.bat」。
+4. 脚本会自动安装/更新 yt-dlp 和 PyInstaller，优先复制系统 PATH 中的 FFmpeg 与 Deno；如果找不到 FFmpeg，则从 Gyan.dev 下载 FFmpeg Essentials；如果找不到 Deno，则从 Deno 官方 GitHub Release 下载。
+5. 完成后会在当前文件夹生成：
+   - YouTubeDownloader_Portable.zip：最终可分享的便携版
+   - dist\YouTubeDownloader\YouTubeDownloader.exe：主程序
+
+如何使用最终便携版
+------------------
+1. 将 YouTubeDownloader_Portable.zip 解压。
+2. 打开解压后的 YouTubeDownloader 文件夹。
+3. 双击 YouTubeDownloader.exe。
+4. 不需要在目标电脑另外安装 Python、pip、yt-dlp 或 FFmpeg。
+
+注意
+----
+- 当前构建脚本面向 Windows 10/11 x64。
+- 打包时需要网络连接，用于安装/更新 Python 包；若本机找不到 FFmpeg，还会下载 FFmpeg Essentials。
+- 最终便携版运行时需要网络才能访问 YouTube。
+- 下载器仅处理单个视频，不会自动下载整个播放列表。
+- 请只下载自己拥有或获授权保存的内容，并遵守当地法律及 YouTube 平台规则。
+- 本工具在 Linux 环境中无法直接生成 Windows EXE；必须在 Windows 上运行本构建脚本。PyInstaller 是按目标操作系统进行打包的，不是跨平台交叉编译器。
+
+文件说明
+--------
+youtube_downloader.py  下载器 GUI 源代码
+build_windows.py       PyInstaller 自动打包脚本
+PrepareFFmpeg.ps1      准备并复制 FFmpeg/FFprobe/Deno
+一键生成EXE.bat         一键安装依赖并执行打包
+requirements-build.txt 构建所需 Python 包
+
+第三方项目
+----------
+yt-dlp: https://github.com/yt-dlp/yt-dlp
+PyInstaller: https://pyinstaller.org/
+FFmpeg Windows builds: https://www.gyan.dev/ffmpeg/builds/
